@@ -1,0 +1,22 @@
+{
+  "name": "api-livros-biblia",
+  "version": "1.0.0",
+  "description": "API escolar para cadastro de livros da Bíblia",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "build:frontend": "npm run build --workspace frontend",
+    "prisma:generate": "npm run prisma:generate --workspace backend",
+    "prisma:migrate": "npm run prisma:migrate --workspace backend",
+    "prisma:seed": "npm run prisma:seed --workspace backend"
+  },
+  "overrides": {
+    "effect": "^3.22.5",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.9"
+  }
+}

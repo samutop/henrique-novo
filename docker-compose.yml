@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mariadb:11
+    container_name: livros-biblia-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: api_livros_biblia
+      MARIADB_USER: livros_app
+      MARIADB_PASSWORD: livros_dev_local
+      MARIADB_ROOT_PASSWORD: root_dev_local
+    ports:
+      - "3307:3306"
+    volumes:
+      - livros_biblia_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  livros_biblia_db:

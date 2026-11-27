@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Livro {
+  id                   Int    @id @default(autoincrement())
+  nome                 String @db.VarChar(100)
+  testamento           String @map("at_nt") @db.VarChar(2)
+  quantidadeCapitulos  Int
+
+  @@map("livros")
+}
+
+model Usuario {
+  id        String   @id @default(uuid()) @db.VarChar(36)
+  nome      String   @db.VarChar(100)
+  email     String   @unique @db.VarChar(191)
+  senhaHash String   @db.VarChar(255)
+  created   DateTime @default(now())
+  updated   DateTime @updatedAt
+
+  @@map("usuarios")
+}
