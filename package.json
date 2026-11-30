@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "API escolar para cadastro de livros da Bíblia",
   "private": true,
-  "workspaces": ["backend", "frontend"],
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
   "scripts": {
     "db:up": "docker compose up -d db",
     "db:down": "docker compose down",
